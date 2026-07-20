@@ -1,0 +1,19 @@
+//DinethSankalpa 20/07/2026
+//GPIO 32 to 39 (ADC1 channels) in ESP32 WROOM - input only - no internal pullup - best for analog sensors - works simultaneously with WiFi on
+const int phPin = 34; 
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int adcValue = analogRead(phPin);
+  float voltage = adcValue * (3.3 / 4095.0); // to convert the adc value to 0-3.3v range
+  
+  Serial.print("Raw ADC: ");
+  Serial.print(adcValue);
+  Serial.print(" | Voltage at ESP32: ");
+  Serial.println(voltage);
+  
+  delay(1000);
+}
