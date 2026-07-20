@@ -7,8 +7,7 @@ This repo includes the attempt to make an affordable, modular, and open-source I
 ## 1. Project Overview & Problem Statement
 
 Coral reefs face rapid degradation due to climate change and human activity, requiring constant environmental tracking. Existing industrial-grade marine monitoring systems are prohibitively expensive and typically built for deep-sea research. 
-Our client: Dr. Rangika Halwathura, highlighted a critical gap: **the lack of an affordable, live, 24/7 shallow-water monitoring system.** So this fills the gap by splitting the architecture into a low-cost, 3D-printed submerged sensor node and a surface solar-powered buoy.
-His requirements were, this monitoring system should be able to monitor the PH levels, Salinity of the Water, Dissolved NP levels, Dissolved Oxygen levels and the temperature. In addition to that he mentioned, it's better to have an visual output from the node as well. 
+Our client: Prof. Rangika Halwathura, highlighted a critical gap: **the lack of an affordable, live, 24/7 shallow-water monitoring system.** So this fills the gap by splitting the architecture into a low-cost, 3D-printed submerged sensor node and a surface solar-powered buoy.
 
 ---
 
@@ -68,22 +67,41 @@ The project is divided into three major engineering subsystems: Submerged Node, 
 | **Anti-Fouling**| Deep UV-C LEDs (275nm) for optical cleaning | 1 Set | NF |
 | **TOTAL** | **Estimated MVP Prototype Hardware Cost** | | **???? LKR** |
 
+<img width="1920" height="1080" alt="GND (3)" src="https://github.com/user-attachments/assets/fd9542fa-c044-42d3-98a3-9271d56681c7" />
+
 ---
 
 ## 5. Progress, Research & Engineering Decisions
 
-### Iteration 1: The Cellular vs. Local Network Pivot
+### Requirement analysis
+* I went to meet with Prof. Rangika and discussed about the requirements he needed for this system.
+* His requirements were, this monitoring system should be able to monitor the PH levels, Salinity of the Water, Dissolved NP levels, Dissolved Oxygen levels and the temperature. In addition to that he mentioned, it's better to have an visual output from the node as well.
+<img width="1920" height="1080" alt="GND (2)" src="https://github.com/user-attachments/assets/eb981741-2769-43d2-afc4-e5672694f654" />
+
+### The Cellular vs. Local Network Pivot
 * *Initial Idea:* Use a SIM808 GSM/GPS module to transmit data over cellular.
 * *Problem Encountered:* SIM808 is a 2G-only module, a network standard currently being phased out in Sri Lanka by major telecommunication providers. 4G modules (like SIM7600E) exceeded the budget limits (lkr 10000+).
 * *Engineering Solution:* Shifted to standard **Wi-Fi using a Directional Antenna Array**. Because the deployment is strictly within 200m of the open ocean shore, clear line-of-sight allows high-speed Wi-Fi transmission at zero operating cost.
 
-### Iteration 2: Battery Technology Selection
+### Battery Technology Selection
 * *Initial Idea:* Explored standard Lithium-Polymer (Li-Po) options.
 * *Engineering Solution:* Selected **LiFePO4 (Lithium Iron Phosphate)**. Unlike standard consumer Li-ion, LiFePO4 is highly rechargeable, handles high marine surface temperatures safely without swelling, and holds up to harsh environment use cases.
 
-### Iteration 3: Biofouling Engineering
+### Biofouling Engineering
 * *Problem Encountered:* In shallow tropical waters, marine algae films cover transparent glass/acrylic surfaces within days, completely blinding camera sensors.
 * *Engineering Solution:* Integrated localized **UV-C LEDs** inside the transparent dome scheduled to flash at low-use hours (e.g., midnight) to naturally decompose forming organic bio-layers without physically scratching the lens.
+
+### pH sensor
+* Managed to find a pH sensor from Unitec trading,15,1st cross street, Col 11. This set comes with a pH probe, storing solution (3M KCl) and a 4520c signal conditioning module for around LKR 3950
+* As the Esp32 works with 3.3v, the signal output from the sensor (5v) taken down to 3.3v by the resistor bridge as shown below.
+
+<img width="1920" height="1080" alt="GND" src="https://github.com/user-attachments/assets/dd27bd12-719b-43be-963c-0db5b59990e3" />
+
+* pH=7.0 value should be set as 2.5v if this is working with 5v but we have stepped it down to 3.3v, the corresponding value should be around 1.66v.
+* We can set the baseline for 7.0 value by shorting the BNC connected with a wire and adjust the potentiometer near the BNC connecter until the voltage output reach to 1.66v.
+* Then we can use buffer solutions for further calibrations. In sri lankan market the best solution I found was this [buffer powder in tronic.lk](https://tronic.lk/product/ph-probe-tester-buffer-powder?srsltid=AfmBOoqrE6B1DfwlBoNQCu2Lgl0snx9rx_WNbz8ERPkGsROOOEMA8BTg/) for just LKR 200
+  
+  <img width="1920" height="1080" alt="GND (1)" src="https://github.com/user-attachments/assets/a4690ac7-e246-4dd2-8426-efaba970ac62" />
 
 ---
 
