@@ -33,6 +33,10 @@ https://www.boquinstrument.com/ion-meter-sensor-supplier-manufacturer.html?sourc
 
 The project is divided into three major engineering subsystems: Submerged Node, Surface Buoy, and Web Interface.
 <img width="1920" height="1080" alt="Your paragraph text (2)" src="https://github.com/user-attachments/assets/7fbba841-e36d-4779-ae2f-9088669896d0" />
+<img width="1920" height="1080" alt="Your paragraph text (4)" src="https://github.com/user-attachments/assets/d639104b-e87f-4bf2-9438-9aeb9367e747" />
+<img width="1920" height="1080" alt="Your paragraph text (5)" src="https://github.com/user-attachments/assets/1241dbc7-382e-4642-bee6-8ae572daba7b" />
+
+
 
 ### 3.1 Mechanical & Structural Design
 * **Submerged Node Enclosure:** Custom-engineered 3D-printed **PETG enclosure** coated internally and externally with marine-grade epoxy resin to achieve total impermeability under shallow water pressure. The optical core features a clear acrylic dome.
