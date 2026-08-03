@@ -107,6 +107,19 @@ The project is divided into three major engineering subsystems: Submerged Node, 
   
   <img width="1920" height="1080" alt="GND (1)" src="https://github.com/user-attachments/assets/a4690ac7-e246-4dd2-8426-efaba970ac62" />
 
+### EC TDS Sensor
+* Power the sensor strictly via the ESP32's 3.3V pin to avoid destroying the 3.3V-limited ADC pins.
+* Clean the probe's invisible factory coating with alcohol, and note that the ESP32's ADC dead zone (<0.1V) may cause clean tap water to falsely read as 0.
+* Calculation: Convert the raw analog reading to voltage (V), then use the standard curve: TDS=(133.42⋅V 
+3
+ −255.86⋅V 
+2
+ +857.39⋅V)⋅0.5.
+* Strictly for freshwater (0–2,000 ppm). It physically cannot measure saltwater (~35,000 ppm) due to immediate signal clipping and rapid galvanic corrosion
+
+<img width="960" height="1000" alt="WhatsApp Image 2026-08-04 at 1 34 33 AM" src="https://github.com/user-attachments/assets/7e07e91c-604d-4152-b3c6-79f1a266167c" />
+
+
 ---
 
 ## 6. Project Roadmap & Next Steps
