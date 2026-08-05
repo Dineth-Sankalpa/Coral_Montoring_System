@@ -1,0 +1,30 @@
+#define TDS_SENSOR_PIN 32 
+#define VREF 3.3          
+#define ADC_MAX 4095.0    
+
+float tdsValue = 0;
+float voltage = 0;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(TDS_SENSOR_PIN, INPUT);
+}
+
+void loop() {
+
+  int analogValue = analogRead(TDS_SENSOR_PIN);
+  
+  voltage = analogValue * (VREF / ADC_MAX);
+  
+  tdsValue = (133.42 * voltage * voltage * voltage 
+            - 255.86 * voltage * voltage 
+            + 857.39 * voltage) * 0.5;
+
+  Serial.print("Voltage: ");
+  Serial.print(voltage, 2);
+  Serial.print("V | TDS Value: ");
+  Serial.print(tdsValue, 0);
+  Serial.println(" ppm");
+
+  delay(1000); 
+}
